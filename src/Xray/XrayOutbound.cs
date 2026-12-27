@@ -64,10 +64,20 @@ static partial class XrayOutbound {
                 }
             };
         } else {
-            outbound["mux"] = new JsonObject {
-                ["enabled"] = true,
-                ["concurrency"] = AppConfig.Mux,
-            };
+            var protocol = (string)outbound["protocol"];
+            if(protocol == "vless") {
+                // "Outbound Multiplex is available for VLESS and VMess"
+                // "Other outbound protocols use ordinary connections"
+                // https://github.com/XTLS/Xray-core/pull/7364
+                // https://github.com/XTLS/Xray-core/blob/v26.12.22/infra/conf/xray.go#L369
+                // https://xtls.github.io/en/config/outbounds/vless.html#multiplex
+                settings["multiplex"] = new JsonObject {
+                    ["maxInnerConns"] = AppConfig.Mux,
+                };
+            } else {
+                // TODO
+                // https://github.com/AlekseyMartynov/xray-gui/pull/11#issuecomment-8128787058
+            }
         }
     }
 
