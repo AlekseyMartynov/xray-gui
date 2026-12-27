@@ -74,6 +74,9 @@ static partial class XrayOutbound {
                 settings["multiplex"] = new JsonObject {
                     ["maxInnerConns"] = AppConfig.Mux,
                 };
+            } else {
+                // TODO
+                // https://github.com/AlekseyMartynov/xray-gui/pull/11#issuecomment-8128787058
             }
         }
     }
