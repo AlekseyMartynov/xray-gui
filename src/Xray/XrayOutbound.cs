@@ -42,6 +42,13 @@ static partial class XrayOutbound {
     }
 
     static void AddMux(JsonObject outbound) {
+        var protocol = (string)outbound["protocol"];
+        if(protocol != "vless") {
+            // "Outbound Multiplex is available for VLESS and VMess"
+            // "Other outbound protocols use ordinary connections"
+            // https://github.com/XTLS/Xray-core/pull/7364
+            return;
+        }
         var settings = (JsonObject)outbound["settings"];
         if(settings.TryGetValue("flow", out var flow) && FLOW_VISION.Equals(flow)) {
             // https://github.com/XTLS/Xray-core/discussions/5481#discussioncomment-15377500
@@ -64,9 +71,9 @@ static partial class XrayOutbound {
                 }
             };
         } else {
-            outbound["mux"] = new JsonObject {
-                ["enabled"] = true,
-                ["concurrency"] = AppConfig.Mux,
+            // https://xtls.github.io/en/config/outbounds/vless.html#multiplex
+            settings["multiplex"] = new JsonObject {
+                ["maxInnerConns"] = AppConfig.Mux,
             };
         }
     }

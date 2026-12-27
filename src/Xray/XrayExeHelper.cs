@@ -3,7 +3,7 @@ using System.Text;
 namespace Project;
 
 static class XrayExeHelper {
-    const string RequiredVersion = "26.10.31";
+    const string RequiredVersion = "26.12.22";
     const string UnknownVersion = "unknown";
 
     public static readonly string ExePath;

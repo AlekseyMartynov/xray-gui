@@ -53,14 +53,13 @@ public class XrayOutboundTests {
                     "address": "host",
                     "port": 443,
                     "id": "123",
-                    "encryption": "mlkem768x25519plus.xyz"
+                    "encryption": "mlkem768x25519plus.xyz",
+                    "multiplex": {
+                        "maxInnerConns": 4
+                    }
                 },
                 "streamSettings": {
                     "network": "ws"
-                },
-                "mux": {
-                    "enabled": true,
-                    "concurrency": 4
                 }
             }
             """,
@@ -238,10 +237,6 @@ public class XrayOutboundTests {
                 },
                 "streamSettings": {
                     "network": "ws"
-                },
-                "mux": {
-                    "enabled": true,
-                    "concurrency": 4
                 }
             }
             """,

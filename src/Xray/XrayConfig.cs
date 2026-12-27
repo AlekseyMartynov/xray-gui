@@ -71,7 +71,17 @@ static class XrayConfig {
     }
 
     static JsonObject CreateBlackholeOutbound() {
-        return CreateTaggedOutbound("blackhole", TAG_BLACKHOLE);
+        // https://github.com/XTLS/Xray-core/blob/v26.12.22/infra/conf/blackhole.go#L23
+        var obj = CreateTaggedOutbound("freedom", TAG_BLACKHOLE);
+        obj["settings"] = new JsonObject {
+            ["firewall"] = new JsonArray {
+                new JsonObject {
+                    ["action"] = "block",
+                    ["delay"] = 0,
+                }
+            }
+        };
+        return obj;
     }
 
     static JsonObject CreateDnsOutbound() {
